@@ -24,6 +24,30 @@
           "value": "该猜想把第一类斯特林数的三重乘积不等式推广到任意正实数对数凹序列的各个初始段所给出的初等对称多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "Each denominator degree is at most its prefix length, so each denominator factor contains a positive summand. Degree zero uses the empty product, including on the empty prefix. Equality holds when either consecutive pair of triple parameters coincides.",
+        "correspondence": {
+          "conclusion": "The product of the two elementary ratios on the left is at least the elementary ratio on the right. The six degrees and prefix lengths are preserved in the combined fraction.",
+          "correspondence": "The finite-set indices shift by one to recover the source prefix. Writing the log-concavity hypothesis from the first index of an adjacent triple gives the same condition as writing it from the center.",
+          "definitions": "The elementary symmetric sum multiplies one input per selected position in the prefix and sums over subsets of the specified cardinality. The degree-zero value is one, as in section three.",
+          "hypotheses": "The first sequence index is one. Positivity holds at each index and adjacent log-concavity holds at each center from two onward. All three integer indices are positive and weakly ordered.",
+          "reviewer": "site-review-VTsGc9cWwlREmqh67htnquFqek3jZhEPuKbcHBWcvf0",
+          "scope": "Gy explicitly states the elementary log-concave inequality as the first displayed assertion. His second display covers complete homogeneous polynomials and his closing sentence gives the log-convex reversals.",
+          "source_statement": "The first displayed inequality of Conjecture 3.1 on printed page six of Gy’s paper quantifies over positive log-concave sequences and all ordered positive integer triples."
+        },
+        "dependencies": "The target uses real arithmetic and finite subset sums and products from Mathlib. The source’s generating function and distinct-partition description identify the elementary polynomials used in the statement.",
+        "domains": "Lean quantifies over real-valued functions on the natural numbers. The premises and prefix evaluation use indices starting at one, and the triple constraints give exactly the positive integer triples in the source.",
+        "evidence": {
+          "audit_sha256": "3026a992f459800e6b83a41731bc527a8100fba63dff15b2e0c417e2117b430a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aae2218383e003c9e8bbff30e44a269036696fe6d4852dcf9b517beb8c00e8a7"
+        },
+        "nonvacuity": "The sequence of positive integers satisfies positivity and adjacent log-concavity. At the triple three, two, one the left ratio is six and the right ratio is eleven halves, giving a strict instance with all denominators positive.",
+        "preparer": "site-publication-3eb0761c3a3e454edbe9f4d5e796227e7d7f7e59",
+        "reviewer": "site-review-VTsGc9cWwlREmqh67htnquFqek3jZhEPuKbcHBWcvf0",
+        "source_sha256": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0",
+        "target_digest": "070c424ef0b51a47281581ce709a67ce5b89d6648411cf8a3fb9a7887afe359e"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "3eb0761c3a3e454edbe9f4d5e796227e7d7f7e59",
         "sha256": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "070c424ef0b51a47281581ce709a67ce5b89d6648411cf8a3fb9a7887afe359e"
     }
   }
