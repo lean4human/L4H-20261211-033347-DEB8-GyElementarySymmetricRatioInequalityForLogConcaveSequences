@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033347-DEB8-GyElementarySymmetricRatioInequalityForLogConcaveSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the sequence in the assumptions, let $X_m=(x_1,\\ldots,x_m)$ for $m\\ge 0$, with $X_0$ the empty tuple. For each positive integer $d$, the degree-$d$ elementary symmetric polynomial on this prefix is\n$$\ne_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\nUse the convention $e_0(X_m)=1$ and take an empty sum to be zero.\n\nProve that for every such sequence and every triple of integers $1\\le j\\le p\\le n$,\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\ge\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+          "title": "Gy’s elementary symmetric polynomial inequality for positive log-concave sequences",
+          "value": "The conjecture extends the first-kind Stirling number triple-product inequality to elementary symmetric polynomials evaluated on prefixes of any positive log-concave sequence."
+        },
+        "zh": {
+          "statement": "对假设中的序列，令 $X_m=(x_1,\\ldots,x_m)$，其中 $m\\ge0$，且 $X_0$ 为空元组。对任意正整数 $d$，这组变量的 $d$ 次初等对称多项式定义为\n$$\ne_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n约定 $e_0(X_m)=1$，空和为零。\n\n证明对每个满足假设的序列及每组满足 $1\\le j\\le p\\le n$ 的整数，都有\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\ge\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+          "title": "Gy 关于正实数对数凹序列的初等对称多项式不等式猜想",
+          "value": "该猜想把第一类斯特林数的三重乘积不等式推广到任意正实数对数凹序列的各个初始段所给出的初等对称多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "The first displayed inequality of Conjecture 3.1 in Section 3, on printed page 6. The elementary symmetric polynomials are defined on printed pages 5 and 6.",
+        "path": "README.md",
+        "prior_credit": "René Gy posed the conjecture and gave partial proofs in Theorem 3.1. The paper credits the anonymous referee for the short inductive proof of an inequality used in the last elementary special case.",
+        "revision": "3eb0761c3a3e454edbe9f4d5e796227e7d7f7e59",
+        "sha256": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0"
+      },
+      "state": "preparing",
+      "target_digest": "070c424ef0b51a47281581ce709a67ce5b89d6648411cf8a3fb9a7887afe359e"
+    }
+  }
 }
