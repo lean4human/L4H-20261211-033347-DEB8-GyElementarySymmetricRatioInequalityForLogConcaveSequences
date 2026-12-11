@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(x_k)_{k\\ge1}$ be any sequence of positive real numbers.",
+      "id": "positive-sequence",
+      "lean_fragment": "  ∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $x_k^2\\ge x_{k-1}x_{k+1}$ for every integer $k\\ge2$.",
+      "id": "adjacent-log-concavity",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k → x k * x (k + 2) ≤ x (k + 1) ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $n,p,j$ satisfy $1\\le j\\le p\\le n$.",
+      "id": "ordered-triples",
+      "lean_fragment": "∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the sequence in the assumptions, let $X_m=(x_1,\\ldots,x_m)$ for $m\\ge 0$, with $X_0$ the empty tuple. For each positive integer $d$, the degree-$d$ elementary symmetric polynomial on this prefix is\n$$\ne_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\nUse the convention $e_0(X_m)=1$ and take an empty sum to be zero.",
+      "id": "elementary-symmetric-prefixes",
+      "lean_fragment": "      let e (degree prefixLength : ℕ) : ℝ :=\n        Finset.sum ((Finset.range prefixLength).powersetCard degree) fun indices =>\n          Finset.prod indices fun i => x (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every such sequence and every triple of integers $1\\le j\\le p\\le n$,\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\ge\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+      "id": "ratio-inequality",
+      "lean_fragment": "      e (n - p) n * e (p - j) p /\n          (e (n - p) (n - 1) * e (p - j) (p - 1)) ≥\n        e (n - j) n / e (n - j) (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3eb0761c3a3e454edbe9f4d5e796227e7d7f7e59",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the first inequality of Gy’s Conjecture 3.1 for every admissible sequence and triple. It defines each symmetric polynomial by selecting distinct positions from its prefix and retains the ratio formulation.",
+      "credit": "René Gy posed the conjecture in 2026 and proved special cases in Theorem 3.1. Gy credits the anonymous referee for the shorter induction used to establish an inequality in one of the elementary special cases.",
+      "motivation": "Gy uses the first-kind Stirling number triple-product conjecture to ask how the same comparison behaves for elementary symmetric polynomials on prefixes of arbitrary positive log-concave real sequences.",
+      "statement": "For the sequence in the assumptions, let $X_m=(x_1,\\ldots,x_m)$ for $m\\ge 0$, with $X_0$ the empty tuple. For each positive integer $d$, the degree-$d$ elementary symmetric polynomial on this prefix is\n$$\ne_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\nUse the convention $e_0(X_m)=1$ and take an empty sum to be zero.\n\nProve that for every such sequence and every triple of integers $1\\le j\\le p\\le n$,\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\ge\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+      "title": "Gy’s elementary symmetric polynomial inequality for positive log-concave sequences"
+    },
+    "zh": {
+      "contribution": "形式化目标保留猜想 3.1第一条不等式的分式形式，覆盖每个满足假设的序列和每个允许的整数三元组，并用初始段内互异位置的选取定义初等对称多项式。",
+      "credit": "René Gy于二〇二六年发表该猜想，并在定理 3.1中证明若干特例。论文把其中一个初等特例所用不等式的简短归纳证明归功于匿名审稿人。",
+      "motivation": "René Gy从第一类斯特林数的三重乘积猜想出发，询问把输入换成任意正实数对数凹序列的初始段后，初等对称多项式是否仍满足相应的比较关系。",
+      "statement": "对假设中的序列，令 $X_m=(x_1,\\ldots,x_m)$，其中 $m\\ge0$，且 $X_0$ 为空元组。对任意正整数 $d$，这组变量的 $d$ 次初等对称多项式定义为\n$$\ne_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n约定 $e_0(X_m)=1$，空和为零。\n\n证明对每个满足假设的序列及每组满足 $1\\le j\\le p\\le n$ 的整数，都有\n$$\n\\frac{e_{n-p}(X_n)e_{p-j}(X_p)}\n     {e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})}\n\\ge\n\\frac{e_{n-j}(X_n)}{e_{n-j}(X_{n-1})}.\n$$",
+      "title": "Gy 关于正实数对数凹序列的初等对称多项式不等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033347-DEB8-GyElementarySymmetricRatioInequalityForLogConcaveSequences",
+  "review_scope": {
+    "boundary_cases": "Each denominator degree is at most its prefix length, so each denominator factor contains a positive summand. Degree zero uses the empty product, including on the empty prefix. Equality holds when either consecutive pair of triple parameters coincides.",
+    "correspondence": {
+      "conclusion": "The product of the two elementary ratios on the left is at least the elementary ratio on the right. The six degrees and prefix lengths are preserved in the combined fraction.",
+      "correspondence": "The finite-set indices shift by one to recover the source prefix. Writing the log-concavity hypothesis from the first index of an adjacent triple gives the same condition as writing it from the center.",
+      "definitions": "The elementary symmetric sum multiplies one input per selected position in the prefix and sums over subsets of the specified cardinality. The degree-zero value is one, as in section three.",
+      "hypotheses": "The first sequence index is one. Positivity holds at each index and adjacent log-concavity holds at each center from two onward. All three integer indices are positive and weakly ordered.",
+      "reviewer": "site-review-VTsGc9cWwlREmqh67htnquFqek3jZhEPuKbcHBWcvf0",
+      "scope": "Gy explicitly states the elementary log-concave inequality as the first displayed assertion. His second display covers complete homogeneous polynomials and his closing sentence gives the log-convex reversals.",
+      "source_statement": "The first displayed inequality of Conjecture 3.1 on printed page six of Gy’s paper quantifies over positive log-concave sequences and all ordered positive integer triples."
+    },
+    "dependencies": "The target uses real arithmetic and finite subset sums and products from Mathlib. The source’s generating function and distinct-partition description identify the elementary polynomials used in the statement.",
+    "domains": "Lean quantifies over real-valued functions on the natural numbers. The premises and prefix evaluation use indices starting at one, and the triple constraints give exactly the positive integer triples in the source.",
+    "nonvacuity": "The sequence of positive integers satisfies positivity and adjacent log-concavity. At the triple three, two, one the left ratio is six and the right ratio is eleven halves, giving a strict instance with all denominators positive.",
+    "preparer": "site-publication-3eb0761c3a3e454edbe9f4d5e796227e7d7f7e59",
+    "reviewer": "site-review-VTsGc9cWwlREmqh67htnquFqek3jZhEPuKbcHBWcvf0",
+    "source_sha256": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0",
+    "target_digest": "070c424ef0b51a47281581ce709a67ce5b89d6648411cf8a3fb9a7887afe359e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "The first displayed inequality of Conjecture 3.1 in Section 3, on printed page 6. The elementary symmetric polynomials are defined on printed pages 5 and 6.",
+    "path": "README.md",
+    "prior_credit": "René Gy posed the conjecture and gave partial proofs in Theorem 3.1. The paper credits the anonymous referee for the short inductive proof of an inequality used in the last elementary special case.",
+    "revision": "3eb0761c3a3e454edbe9f4d5e796227e7d7f7e59",
+    "sha256": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0"
+  },
+  "source_digest": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0",
+  "sources": {
+    "README.md": {
+      "sha256": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →\n    (∀ k : ℕ, 1 ≤ k → x k * x (k + 2) ≤ x (k + 1) ^ 2) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let e (degree prefixLength : ℕ) : ℝ :=\n        Finset.sum ((Finset.range prefixLength).powersetCard degree) fun indices =>\n          Finset.prod indices fun i => x (i + 1)\n      e (n - p) n * e (p - j) p /\n          (e (n - p) (n - 1) * e (p - j) (p - 1)) ≥\n        e (n - j) n / e (n - j) (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "070c424ef0b51a47281581ce709a67ce5b89d6648411cf8a3fb9a7887afe359e"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is included. The empty prefix contributes the empty product at degree zero and involves zero sequence entries.",
+      "clause": "positive-sequence",
+      "conclusion": "The positivity premise supports the ratio comparison by making every contributing product positive and every feasible-degree denominator factor positive.",
+      "definitions": "The hypotheses and prefix sums use the positive-indexed part of the real-valued function. The value at index zero is free and does not enter any factor.",
+      "dependencies": "The positivity premise uses the natural number index bound and the ordinary strict order on the real numbers.",
+      "hypotheses": "Strict positivity of each indexed real term is an explicit premise. The adjacent log-concavity condition is the following, separate premise.",
+      "nonvacuity": "The positive integer sequence supplies a strictly positive value at every index in the premise and also satisfies adjacent log-concavity.",
+      "quantifiers": "The universal quantifier covers every real-valued sequence on the natural numbers. The positivity quantifier ranges over exactly the source indices starting at one.",
+      "scope_and_credit": "The first sentence of Gy’s Conjecture 3.1 supplies the positive real sequence domain shared by both displayed inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested triple consists of positions one, two and three. Equality in an adjacent inequality is allowed at every center.",
+      "clause": "adjacent-log-concavity",
+      "conclusion": "The condition is an antecedent of the elementary ratio inequality. Its weak comparison admits geometric sequences and other cases of equality.",
+      "definitions": "The condition compares the product of the two outer terms with the square of the middle term, using real multiplication and the usual order.",
+      "dependencies": "The target needs only the adjacent inequalities stated by Gy, expressed with elementary real arithmetic at shifted natural indices.",
+      "hypotheses": "The outer product is at most the middle square for every permitted index. This is precisely the log-concavity assumption for the positive sequence.",
+      "nonvacuity": "For the sequence of positive integers, the square of each center exceeds the product of its two neighbors by one.",
+      "quantifiers": "The Lean natural index starts at one and denotes the first position in a triple of consecutive terms. Its successor ranges over all source centers starting at two.",
+      "scope_and_credit": "The selected inequality uses Gy’s log-concave hypothesis. Gy’s last sentence separately poses reversed inequalities under log-convexity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of adjacent parameters is permitted. The lower bound on the third entry prevents any predecessor length or degree subtraction from crossing below zero.",
+      "clause": "ordered-triples",
+      "conclusion": "For each such triple, the three degrees are obtained by subtracting the second entry from the first, the third from the second, and the third from the first, respectively.",
+      "definitions": "The ordered integers in the source are all positive, which makes their representation by natural numbers exact. The order hypotheses guard every subtraction used as an index.",
+      "dependencies": "The matching of natural subtraction with integer subtraction uses the three given order bounds. The same bounds ensure the denominator degrees are feasible.",
+      "hypotheses": "The lower bound on the third entry and the two weak comparisons are exactly the assumptions on the triple in Conjecture 3.1.",
+      "nonvacuity": "The triple three, two, one has strict inequalities between the parameters, while the triple one, one, one realizes every permitted endpoint equality.",
+      "quantifiers": "The theorem quantifies over all natural triples whose third entry is at least one and whose entries are weakly decreasing in the order first, second, third.",
+      "scope_and_credit": "The source prints the triple bounds immediately before both displays in Conjecture 3.1. The target takes the first display with all these bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty subset at degree zero and its product is one. A degree larger than the prefix length gives an empty sum of zero.",
+      "clause": "elementary-symmetric-prefixes",
+      "conclusion": "All six evaluations in the ratio use the same definition of the elementary sum, with the specified degree and prefix length at each occurrence.",
+      "definitions": "A subset of the zero-based range becomes a strictly increasing tuple of one-based positions after sorting and shifting each member by one.",
+      "dependencies": "The finite sum and product implement the generating function in equation 3.2 and the distinct-partition description on page thirteen. These fix the terminal index in the page-five display.",
+      "hypotheses": "The sum and its empty cases are defined for every prefix length and degree. Positivity supplies a positive monomial whenever the degree fits the prefix.",
+      "nonvacuity": "A singleton prefix of the positive integer sequence gives one as its degree-one sum, and an empty prefix gives one as its degree-zero sum.",
+      "quantifiers": "For each natural degree and prefix length, the sum ranges once over every subset with exactly the requested number of distinct positions.",
+      "scope_and_credit": "Gy introduces the elementary symmetric polynomials on printed page five and states their degree-zero convention there for both symmetric polynomial families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the first two entries coincide or the last two entries coincide, the degree-zero factor is one and both sides are the same ratio. All degree and prefix endpoints are covered.",
+      "clause": "ratio-inequality",
+      "conclusion": "Lean combines Gy’s two left fractions into one fraction of products and preserves the greater-than-or-equal comparison with the right fraction.",
+      "definitions": "The left numerator uses the first-entry and second-entry prefixes, each shortened by one in the denominator. The right numerator and denominator both use the difference of first and third entries as their degree.",
+      "dependencies": "Only positive denominators are needed to combine the two left fractions, using the ordinary real multiplication and division rules. The frozen target compares the fractions directly.",
+      "hypotheses": "Positivity and the three triple bounds ensure the corresponding source ratios have positive denominators. Adjacent log-concavity is the remaining source premise.",
+      "nonvacuity": "At the positive integer sequence and the triple three, two, one, the left ratio is six and the right ratio is eleven halves, showing a strict instance.",
+      "quantifiers": "The ratio inequality is universally quantified over the whole positive real log-concave sequence and every permitted ordered triple.",
+      "scope_and_credit": "René Gy posed this first display on page six. Theorem 3.1 gives partial results, and the shorter induction for equation 3.9 is credited to the anonymous referee.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aae2218383e003c9e8bbff30e44a269036696fe6d4852dcf9b517beb8c00e8a7",
+  "repository": "lean4human/L4H-20261211-033347-DEB8-GyElementarySymmetricRatioInequalityForLogConcaveSequences",
+  "reviewer_operation": "site-review-VTsGc9cWwlREmqh67htnquFqek3jZhEPuKbcHBWcvf0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the first displayed inequality of Gy’s Conjecture 3.1 against the frozen manuscript and Lean. The five clauses account for the sequence domain, strict positivity, adjacent log-concavity, the entire ordered triple range, the degree and prefix conventions, and the six factors of the ratio. Theorem 3.1 and the discussion on page twelve provide special cases. The second display and the log-convex reversals are separately posed assertions.",
+  "source_digest": "2e7479a1be9d158efd192709792c536d99302c1631627dcdea46eb64908b40b0",
+  "target_id": "proposition"
+}
